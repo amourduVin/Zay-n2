@@ -1,0 +1,1 @@
+{"name":"zayun-checkout","private":true,"type":"module","scripts":{"start":"node server.mjs"},"dependencies":{"express":"^4.21.2"},"engines":{"node":">=20"}}
