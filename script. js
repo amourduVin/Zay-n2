@@ -1,0 +1,78 @@
+
+const imageMap = {
+  vanilla: "images/velvet-vanilla.jpg",
+  caramel: "images/golden-caramel.jpg",
+  clouds: "images/clouds.jpg",
+  detail: "images/detail.jpg",
+  hero: "images/hero.jpg",
+  coconut: "images/coconut-silk.jpg",
+  cloud: "images/signature-cloud.jpg",
+  mocha: "images/midnight-mocha.jpg"
+};
+
+const menu = [
+  ["Classic Coffee", 3, 3.5,
+   "Rich. Refined. Timeless.", ""],
+
+  ["Velvet Vanilla", 4.5, 4.95,
+   "Smooth espresso and delicate vanilla.", "vanilla"],
+
+  ["Golden Caramel", 4.5, 4.95,
+   "Silky caramel with a touch of salt.", "caramel"],
+
+  ["Midnight Mocha", 4.95, 5.45,
+   "Deep chocolate and bold espresso.", "mocha"],
+
+  ["Coconut Silk", 4.95, 5.45,
+   "Creamy coconut and layered espresso.", "coconut"],
+
+  ["Signature Cloud Latte", 5.45, 5.95,
+   "Finished with your choice of handcrafted Cloud.", "cloud"]
+];
+
+const money = n => "$" + n.toFixed(2);
+
+let bag = [], current = null, summary = "";
+
+try {
+  bag = JSON.parse(
+    localStorage.getItem("zayunImprovedV1") || "[]"
+  );
+} catch (e) {}
+
+const $ = id => document.getElementById(id);
+
+$("products").innerHTML = menu.map((m, i) => `
+  <article class="product">
+    ${m[4]
+      ? `<img src="${imageMap[m[4]]}" alt="${m[0]} concept">`
+      : `<div style="height:220px;background:#e4d8bf;display:grid;place-items:center;font:48px Georgia;color:#253b2c">☕</div>`
+    }
+    <h3>${m[0]}</h3>
+    <p>${m[3]}</p>
+    <div class="prices">
+      <span>Hot ${money(m[1])}</span>
+      <span>Iced ${money(m[2])}</span>
+    </div>
+    <button onclick="configure(${i})">
+      Customize
+    </button>
+  </article>
+`).join("");
+
+const packs = [
+  [10, 45, "Essential"],
+  [20, 88, "Executive"],
+  [30, 129, "Signature"]
+];
+
+$("packages").innerHTML = packs.map((p, i) => `
+  <article class="tile">
+    <div class="eyebrow">${p[0]} coffees</div>
+    <h3>${p[2]}</h3>
+    <h2>${money(p[1])}</h2>
+    <button onclick="configurePack(${i})">
+      Build office order
+    </button>
+  </article>
+`).join("");
